@@ -16,11 +16,12 @@ in plain words, and publishes a page where you can step through the lines on a b
 
 **Claude Code:**
 ```
-/plugin install chess-stockfish --marketplace Shah-Nisarg/chess-stockfish-plugin
+/plugin marketplace add Shah-Nisarg/chess-stockfish-plugin
+/plugin install chess-stockfish@chess-stockfish
 ```
 
 **claude.ai and the Claude apps:** add the connector on its own. Go to Settings → Connectors → Add custom
-connector, name it "Chess", and use the URL `https://chess.tinyapps.link/mcp`. No sign-in is needed.
+connector, name it "Chess Explainer", and use the URL `https://chess.tinyapps.link/mcp`. No sign-in is needed.
 
 ## What's inside
 - `.mcp.json`: the remote connector (tools `analyse_position`, `check_move`, `show_line`).
