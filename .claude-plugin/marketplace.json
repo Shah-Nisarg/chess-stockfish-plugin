@@ -1,8 +1,7 @@
 {
   "name": "chess-stockfish",
   "owner": {
-    "name": "tinyapps.link",
-    "email": "chess@tinyapps.link"
+    "name": "Shah-Nisarg"
   },
   "metadata": {
     "description": "Chess Explainer: Stockfish-grounded chess explanations for Claude."
