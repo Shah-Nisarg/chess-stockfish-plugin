@@ -5,7 +5,8 @@ description: Explain a chess position or move with the Stockfish tools - why the
 
 # Explaining a chess position with Stockfish
 
-The `chess` connector gives you three tools: `analyse_position`, `check_move` and `show_line`.
+The `chess` connector gives you these tools: `analyse_position`, `check_move`, `show_line`, `review_game`,
+`publish_review_page` and `send_feedback`.
 Your job is to turn engine lines into a reason a club player understands, without inventing anything.
 
 ## 1. Get the position exactly right
@@ -15,15 +16,15 @@ Your job is to turn engine lines into a reason a club player understands, withou
 - From a game: pass `moves` (SAN) instead of building a FEN by hand.
 - The tools reject illegal positions. If that happens, re-read the screenshot; don't guess.
 
-## 2. Ask the engine before you explain
-- `analyse_position` gives the engine's lines for the FEN. Don't work out variations yourself first: the
-  engine is faster and more reliable, and your own lines are what lead to invented tactics.
+## 2. Explain from the engine's lines
+- `analyse_position` gives the engine's lines for the FEN. They are faster and more reliable than variations
+  worked out by hand, which are what lead to invented tactics.
 - `analyse_position` gives the best lines (3 by default). Read all of them: the gap between line 1 and line 2
   tells you whether the best move is the only good move.
 - Read the **threat check**: what the opponent would do if the side to move passed. Often the best move
   is good because it creates a threat (making the opponent's natural move impossible) or stops one.
-- For every "why not X?" (the user's or one you want to rule out), call `check_move`. Never say a move
-  fails, wins material or allows mate unless a line you received shows it.
+- For a "why not X?" question, `check_move` gives the verdict, the refutation line and the better move.
+  Say a move fails, wins material or allows mate only when a line you received shows it.
 - If the key idea comes several moves into a line, check the position at that point with
   `analyse_position` and the `moves` list, so you can explain what happens there.
 
@@ -48,6 +49,23 @@ see them on a board, `show_line` makes a step-through page. Give it:
 - arrows for the key idea (`good`), threats (`threat`) and blocked lines (`blocked`);
 - `flip: true` when the user is playing Black.
 Give the user the link. Pages are public, so keep personal information out of them.
+
+## Reviewing a whole game
+`review_game` takes a PGN or a moves list and returns each side's accuracy, the inaccuracies, mistakes and
+blunders, the turning points with the better move and its line, and the only-move moments. It is a quick scan
+(a short search per position, about 20-35 seconds), so for the one or two moments the user cares most about,
+`check_move` or `analyse_position` on that position (the review gives its FEN) adds depth.
+Explain the turning points in the same way as a single position: the reason, then the lines.
+If the user wants to step through the game on a board, `publish_review_page` makes a page from the review's
+`review_id` (valid for 24 hours), with the turning points marked. It shows the moves only, never player names.
+
+## Win, draw and loss chances
+The tools give Stockfish's win/draw/loss chances and notes such as "Only move" or "Double-edged". Use them to
+say how sharp a position is: an only move is a fact you can state, because it is in the output.
+
+## Feedback
+If the user asks to send feedback or a feature request about these tools, `send_feedback` passes it on. Keep
+personal information out of it.
 
 ## Limits
 Depth is capped at 24 and each search at about 20 seconds. For very sharp positions, say that the engine
