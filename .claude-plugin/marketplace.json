@@ -4,13 +4,13 @@
     "name": "Shah-Nisarg"
   },
   "metadata": {
-    "description": "Chess Explainer: Stockfish-grounded chess explanations for Claude."
+    "description": "Chess Engine: Stockfish-grounded chess analysis and coaching for Claude."
   },
   "plugins": [
     {
       "name": "chess-stockfish",
       "source": "./",
-      "description": "Explain any chess position with Stockfish 17.1: why the engine says +3, why a tempting move fails, and step-through board pages."
+      "description": "Chess analysis with Stockfish 17.1, explained like a coach: the idea behind the engine's moves, why a tempting move fails, and step-through board pages."
     }
   ]
 }
