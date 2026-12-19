@@ -58,6 +58,10 @@ blunders, the turning points with the better move and its line, and the only-mov
 Explain the turning points in the same way as a single position: the reason, then the lines.
 If the user wants to step through the game on a board, `publish_review_page` makes a page from the review's
 `review_id` (valid for 24 hours), with the turning points marked. It shows the moves only, never player names.
+The page is most useful as a lesson when it knows the side the user played (`player`), the conversation's language
+(`lang`), and up to four `moments` picked from the review's turning points. Each moment's note is in the user's
+language and from the player's side: what the move allowed or missed, and the habit that would have found the
+better move. The page can also be published without them.
 
 ## Win, draw and loss chances
 The tools give Stockfish's win/draw/loss chances and notes such as "Only move" or "Double-edged". Use them to

@@ -1,7 +1,7 @@
 {
   "name": "chess-stockfish",
   "displayName": "Chess Explainer",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Explain any chess position with Stockfish 17.1: why the engine says +3, why a tempting move fails, game reviews with turning points, and step-through board pages. Paste a screenshot, FEN or game.",
   "author": {
     "name": "Shah-Nisarg",
