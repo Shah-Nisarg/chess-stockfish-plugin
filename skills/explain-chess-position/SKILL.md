@@ -54,7 +54,7 @@ Give the user the link. Pages are public, so keep personal information out of th
 `review_game` takes a PGN or a moves list and returns each side's accuracy, the inaccuracies, mistakes and
 blunders, the turning points with the better move and its line, and the only-move moments. It is a quick scan
 (a short search per position, about 20-35 seconds), so for the one or two moments the user cares most about,
-`check_move` or `analyse_position` on that position (the review gives its FEN) adds depth.
+`check_move` or `analyse_position` on that position (the review gives its FEN) at deep speed adds depth.
 Explain the turning points in the same way as a single position: the reason, then the lines.
 If the user wants to step through the game on a board, `publish_review_page` makes a page from the review's
 `review_id` (valid for 24 hours), with the turning points marked. It shows the moves only, never player names.
@@ -71,6 +71,9 @@ say how sharp a position is: an only move is a fact you can state, because it is
 If the user asks to send feedback or a feature request about these tools, `send_feedback` passes it on. Keep
 personal information out of it.
 
-## Limits
-Depth is capped at 24 and each search at about 20 seconds. For very sharp positions, say that the engine
-assessment may change with more depth.
+## Speed
+`analyse_position` and `check_move` take a `speed`: fast (about 2 seconds, depth 18) for quick follow-ups and
+positions that are clearly decided, normal (5-10 seconds, depth 22) for most questions, and deep (up to about
+35 seconds, depth 26-28) for sharp tactics, close or disputed evaluations, and answers the user wants to be sure
+of. If the output says the search stopped at its time limit, a deep search can settle it. Depth is capped at 30.
+For very sharp positions, say that the engine assessment may change with more depth.
