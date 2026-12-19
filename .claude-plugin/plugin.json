@@ -1,7 +1,7 @@
 {
   "name": "chess-stockfish",
-  "displayName": "Chess Engine",
-  "version": "0.3.0",
+  "displayName": "Chess Explainer",
+  "version": "0.3.1",
   "description": "Chess analysis with Stockfish 17.1, explained like a coach: the idea behind the engine's moves, why a tempting move fails, game reviews with turning points, and step-through board pages. Paste a screenshot, FEN or game.",
   "author": {
     "name": "Shah-Nisarg",

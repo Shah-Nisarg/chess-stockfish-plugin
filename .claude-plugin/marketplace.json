@@ -4,7 +4,7 @@
     "name": "Shah-Nisarg"
   },
   "metadata": {
-    "description": "Chess Engine: Stockfish-grounded chess analysis and coaching for Claude."
+    "description": "Chess Explainer: Stockfish-grounded chess analysis and coaching for Claude."
   },
   "plugins": [
     {

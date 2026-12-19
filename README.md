@@ -1,4 +1,4 @@
-# Chess Engine: a plugin for Claude
+# Chess Explainer: a plugin for Claude
 
 Ask Claude why the engine says +3. This plugin connects Claude to a Stockfish 17.1 server (free, no
 sign-in) and adds a skill that makes Claude work like a chess coach with an engine on the desk: every line it gives
@@ -16,7 +16,7 @@ in plain words, and can publish a page where you can step through the lines on a
 ## Adding it to Claude
 In Claude Code, add this repository as a plugin marketplace and turn on the plugin named chess-stockfish.
 
-In claude.ai and the Claude apps, add the server as a custom connector named "Chess Engine". Its
+In claude.ai and the Claude apps, add the server as a custom connector named "Chess Explainer". Its
 address is on the homepage linked from this plugin's listing. No sign-in is needed.
 
 ## What's inside
@@ -42,4 +42,4 @@ published pages are public to anyone with the link. The full privacy policy is l
 ## Licence
 The plugin is MIT licensed. Stockfish and python-chess are GPL-3.0 and run on the server.
 
-Chess Engine uses the Stockfish engine and is not affiliated with the Stockfish project.
+Chess Explainer uses the Stockfish engine and is not affiliated with the Stockfish project.
