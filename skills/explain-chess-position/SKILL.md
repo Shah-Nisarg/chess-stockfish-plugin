@@ -75,11 +75,31 @@ Done when every sentence is traced to a tool result or labelled as opinion.
 
 ## 7. Show it on a board
 
-Long notation is hard to follow. When the key lines run more than a few moves, or the user wants to see them, `show_line` makes a step-through page; BOARD-PAGES.md in this skill's folder says how to make one that teaches.
+Long notation is hard to follow. When the key lines run more than a few moves, or the user wants to see them, `show_line` makes a public step-through page. A page is a short lesson, so it carries the reasoning as well as the moves:
+
+- **Title:** the idea, not the opening ("Why Qh3 wins", "The f7 square cannot hold").
+- **Summary:** 2-4 sentences with the verdict and the idea.
+- **Lines:** the main line, plus the one or two tempting alternatives the user cares about and their refutations, each from the page's start position.
+- **Notes:** one short note per move saying why it is played (notes[0] is the start position), with the most care at each line's critical moment.
+- **Arrows:** `good` for the key idea, `threat` for what the opponent wants, `blocked` for a line or square that is shut.
+- **Orientation:** `flip: true` when the user plays Black.
+
+Every move and claim on the page comes from lines the tools returned, and personal information stays out. Done when the user has the link and each line has its reason in the notes.
 
 ## Whole games
 
-For a full game (a PGN or a moves list), `review_game` scans it and `publish_review_page` turns the review into a lesson page. REVIEW.md in this skill's folder covers both.
+`review_game` takes a PGN or a moves list and returns each side's accuracy, the inaccuracies, mistakes and blunders, the turning points with the better move and its line, the only-move moments, and the FEN of each turning point. It is a quick scan (a short search per position, about 20-35 seconds). Review like a GM:
+
+1. **Find the story.** Most games turn on two or three moments: where the evaluation changed hands, the missed win, the only move that was not found.
+2. **Deepen those moments.** Run `analyse_position` or `check_move` on each one's FEN at deep speed; the deep search is the one you quote.
+3. **Explain each moment** like a single position: the idea, the proof line, the tempting move the player probably saw, and the habit that finds the better move (a blunder check, the opponent's forcing moves, prophylaxis).
+4. **Name the pattern.** When the same kind of error repeats (missed tactics, slow moves in sharp positions, trading into a worse ending), that is the real lesson.
+
+Lead with the story and the lesson, then the moments; accuracy numbers are context.
+
+`publish_review_page` turns the review's `review_id` (valid for 24 hours) into a step-through page with the turning points marked. It shows the moves only, never player names. It teaches best with `player` (the side the user played), `lang` (the conversation's language) and up to four `moments`, each with a short title and a 2-3 sentence note in the user's language, from the player's side: what the move allowed or missed, and the habit that would have found the better move.
+
+Done when the user has the story of the game, each chosen moment is backed by a deep search, and the page link if they wanted one.
 
 ## Speed
 
