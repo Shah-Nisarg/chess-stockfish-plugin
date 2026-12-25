@@ -1,6 +1,6 @@
 # Chess Explainer: a plugin for Claude
 
-Ask Claude why the engine says +3. This plugin connects Claude to a Stockfish 17.1 server (free, no
+Ask Claude why the engine says +3. This plugin connects Claude to a Stockfish 19 server (free, no
 sign-in) and adds a skill that teaches Claude to explain positions from engine lines instead of guessing.
 
 Paste a screenshot, a FEN or a game, and ask:
