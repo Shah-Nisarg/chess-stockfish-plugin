@@ -21,7 +21,8 @@ address is on the homepage linked from this plugin's listing. No sign-in is need
 ## What's inside
 - The remote connector, with six tools:
   - analyse_position and check_move (read-only): engine lines, verdicts, win/draw/loss chances.
-  - review_game (read-only): a quick review of a whole game, with turning points and accuracy.
+  - review_game: a quick review of a whole game, with turning points and accuracy, and a public page of its moves that is
+    deleted after 30 days.
   - show_line and publish_review_page: publish a public step-through board page.
   - send_feedback: passes on feedback you ask Claude to send to the developer.
 - The explain-chess-position skill: how to read a board from a screenshot, what each tool does, and
@@ -34,7 +35,8 @@ Open an issue in this repository, or use the support link on this plugin's listi
 The plugin runs nothing on your computer. It sends the server only what the tools need: positions (FEN), moves,
 games (moves or PGN) for review_game, page titles and notes for published pages, and feedback you ask Claude to
 pass on. The server never stores or shows PGN headers such as player names. It keeps game reviews for 24 hours,
-usage records (tool, app, timing, settings, but no positions or moves) for 90 days, and feedback for a year;
+and for a year usage records (tool, app, timing, settings, a review's results in numbers, but no positions or moves), feedback,
+and the moves and options sent to the tools as test inputs, without names, notes or anything that says who sent them;
 published pages are public to anyone with the link. The full privacy policy is linked from this plugin's listing.
 
 ## Licence
