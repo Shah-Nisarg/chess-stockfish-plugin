@@ -35,6 +35,8 @@ Open an issue in this repository, or use the support link on this plugin's listi
 - **No personal information (PII) is ever collected.** No sign-in, no names, no email addresses.
 - **No PII leaves our servers** at chess.tinyapps.link.
 - **No data is ever sold.**
+- **No other service receives data**, with one exception: for endgames with 7 pieces or fewer, our server sends the
+  position, and nothing else, to Lichess's public tablebase to get the exact result.
 
 Some evaluation data may be cached, and anonymous usage telemetry may be kept within our own infrastructure to improve
 the service. [Privacy policy](https://chess.tinyapps.link/privacy.html)
