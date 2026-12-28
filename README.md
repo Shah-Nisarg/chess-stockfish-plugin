@@ -21,8 +21,8 @@ address is on the homepage linked from this plugin's listing. No sign-in is need
 ## What's inside
 - The remote connector, with six tools:
   - analyse_position and check_move (read-only): engine lines, verdicts, win/draw/loss chances.
-  - review_game: a quick review of a whole game, with turning points and accuracy, and a public page of its moves that is
-    deleted after 30 days.
+  - review_game: a quick review of a whole game, with turning points and accuracy. If you say yes, it also publishes a
+    public page where you can step through the game on a board, deleted after 30 days.
   - show_line and publish_review_page: publish a public step-through board page.
   - send_feedback: passes on feedback you ask Claude to send to the developer.
 - The explain-chess-position skill: how to read a board from a screenshot, what each tool does, and

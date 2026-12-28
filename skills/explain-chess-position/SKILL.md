@@ -99,11 +99,11 @@ Every move and claim on the page comes from lines the tools returned, and person
 
 Lead with the story and the lesson, then the moments; accuracy numbers are context.
 
-Every review comes with a page of its own: the game on a board with the turning points marked, without your notes, public to anyone with the link and deleted after 30 days. Give the user that link.
+A board helps the user see the game's lines. A review publishes nothing unless you pass `page: true`: then it also returns a page where the user can step through the game and its turning points, public to anyone with the link and deleted after 30 days. Ask the user first, saying the page is public, and set `page` only when they say yes. Give them the link.
 
-`publish_review_page` turns the review's `review_id` (valid for 24 hours) into a lasting page with a title, a summary and your notes. Make one when the user wants the lesson on the page, or wants to keep it. It shows the moves only, never player names. It teaches best with `player` (the side the user played), `lang` (the conversation's language) and up to four `moments`, each with a short title and a 2-3 sentence note in the user's language, from the player's side: what the move allowed or missed, and the habit that would have found the better move.
+`publish_review_page` turns the review's `review_id` (valid for 24 hours) into a lasting page with a title, a summary and your notes, when the user wants one. It shows the moves only, never player names. It teaches best with `player` (the side the user played), `lang` (the conversation's language) and up to four `moments`, each with a short title and a 2-3 sentence note in the user's language, from the player's side: what the move allowed or missed, and the habit that would have found the better move.
 
-Done when the user has the story of the game, each chosen moment is backed by a search of its own, and the page link.
+Done when the user has the story of the game, each chosen moment is backed by a search of its own, and the page link if they wanted one.
 
 ## Depth
 
