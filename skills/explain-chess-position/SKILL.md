@@ -117,7 +117,7 @@ Done when the user has the story of the game, each chosen moment is backed by a 
 What the output says about the search:
 
 - **"Deep goes to 26"**: how far a deep search of the same question would look.
-- **"reached depth 22 of 24 in 20 s"**: the 20-second limit ended the search. The result is sound, but it looked less far than promised, so say so when the position is sharp.
+- **"reached depth 22 of 24 within 22 s"**: the time limit ended the search (no new depth starts after 20 seconds). The result is sound, but it looked less far than promised, so say so when the position is sharp.
 - **"kept from an earlier search"** or **"Lichess's open database"**: a saved answer to the same position, at least as deep as a new search.
 
 ## Feedback
