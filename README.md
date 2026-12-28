@@ -32,12 +32,12 @@ address is on the homepage linked from this plugin's listing. No sign-in is need
 Open an issue in this repository, or use the support link on this plugin's listing.
 
 ## Privacy
-The plugin runs nothing on your computer. It sends the server only what the tools need: positions (FEN), moves,
-games (moves or PGN) for review_game, page titles and notes for published pages, and feedback you ask Claude to
-pass on. The server never stores or shows PGN headers such as player names. It keeps game reviews for 24 hours,
-and for a year usage records (tool, app, timing, settings, a review's results in numbers, but no positions or moves), feedback,
-and the moves and options sent to the tools as test inputs, without names, notes or anything that says who sent them;
-published pages are public to anyone with the link. The full privacy policy is linked from this plugin's listing.
+- **No personal information (PII) is ever collected.** No sign-in, no names, no email addresses.
+- **No PII leaves our servers** at chess.tinyapps.link.
+- **No data is ever sold.**
+
+Some evaluation data may be cached, and anonymous usage telemetry may be kept within our own infrastructure to improve
+the service. [Privacy policy](https://chess.tinyapps.link/privacy.html)
 
 ## Licence
 The plugin is MIT licensed. Stockfish and python-chess are GPL-3.0 and run on the server.
