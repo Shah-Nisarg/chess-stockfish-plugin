@@ -96,61 +96,22 @@ The board may tell you the position the user reached. Use the latest one when th
 
 Ways to use it:
 
-**Show what you are talking about.** The position after the moves, with an arrow or two for the idea:
+- **Show what you are talking about.** For the Italian Game, pass `moves` e4, e5, Nf3, Nc6, Bc4, a short `title`, and in `arrows` one from c4 to f7 of the kind `good`. One or two arrows are enough.
+- **Walk through a game you reviewed.** Pass only the `review_id` that `review_game` returned. It brings the scores, the marks and the turning points.
+- **Reopen a page.** When the user pastes the address of a page made by these tools, pass it as `page`. Its lines and notes open here.
+- **Set a puzzle.** Find the answer with `analyse_position` first. Open the position without arrows or a title that gives it away, and ask for the best move. A first one: `moves` e4, e5, Bc4, Nc6, Qh5, Nf6, with White to find the mate. When they answer, run `check_move` on their move, then explain.
+- **Play a game at the user's level.** `play` is the user's side, `white` or `black`, and Stockfish answers by itself. Choose `elo` from what they said about their play: 400 just knows the moves, 800 beginner, 1500 club player, 2200 expert, 3200 full strength. The levels are approximate.
+- **Practise an opening or an ending.** Give `play` and `elo` together with the opening's `moves`, or with the `fen` of an ending to win or hold. Check with `analyse_position` that the ending really is won or drawn before you say so.
+- **Coach during the game.** Only when the user wants coaching while they play: add `coach` with one or two of the rules below. The board then writes to the chat when a rule applies and at the end of the game.
+- **Adjust in the middle of a game.** When the user finds it too easy or too hard, or wants more or less coaching, call `show_board` again with all `moves` so far, `play` and the new `elo` or `coach`. The game goes on at the new board.
 
-```json
-{"moves": ["e4", "e5", "Nf3", "Nc6", "Bc4"], "title": "Italian Game", "arrows": [["c4", "f7", "good"]]}
-```
-
-**Walk through a game you reviewed.** The `review_id` brings its scores, marks and turning points (`REVIEW_ID` stands for the one `review_game` returned):
-
-```json
-{"review_id": "REVIEW_ID"}
-```
-
-**Reopen a page.** The user pastes a link made by these tools, and its lines and notes open here:
-
-```json
-{"page": "https://chess.tinyapps.link/a/309724f193b953"}
-```
-
-**Set a puzzle.** Find the answer with `analyse_position` first. Open the position without arrows or a title that gives it away, and ask for the best move. When they answer, run `check_move` on their move, then explain:
-
-```json
-{"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "title": "White to move"}
-```
-
-**Play a game at the user's level.** `play` is the user's side; Stockfish answers by itself. Choose `elo` from what they said about their play: 400 just knows the moves, 800 beginner, 1500 club player, 2200 expert, 3200 full strength. The levels are approximate:
-
-```json
-{"play": "white", "elo": 800}
-```
-
-**Practise an opening or an ending.** Start the game from the position to train, such as the first moves of an opening or a won ending to convert:
-
-```json
-{"fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1", "play": "white", "elo": 2200, "title": "King and pawn: win it"}
-```
-
-**Coach during the game.** Only when the user wants coaching while they play. The board then writes to the chat when a rule applies and at the end of the game:
-
-```json
-{"play": "white", "elo": 600, "coach": {"score_drop": 2}}
-```
-
-| Rule | The board writes | Fits |
+| Coach rule | The board writes | Fits |
 |---|---|---|
-| `score_drop: 2` | after a move that loses 2 pawns or more | a beginner, who needs only the big mistakes |
-| `score_drop: 1, score_below: 0` | after smaller mistakes, or when the user falls behind | a club player |
-| `every_moves: 7` | after every 7 moves of the user | talking about plans rather than mistakes |
+| `score_drop` 2 | after a move that loses 2 pawns or more | a beginner, who needs only the big mistakes |
+| `score_drop` 1 and `score_below` 0 | after smaller mistakes, or when the user falls behind | a club player |
+| `every_moves` 7 | after every 7 moves of the user | talking about plans rather than mistakes |
 
 Each message is a turn in the user's chat, so keep the rules few. Answer it in a sentence or two: what they missed and the habit that finds it. The message carries the engine's reply and better move, so no search is needed. Don't open a new board; the game goes on. Some apps ask the user before they send the board's message. If none arrives, coach from the position the board reported when the user asks. The user can switch the coach off on the board.
-
-**Adjust in the middle of a game.** When the user finds it too easy or too hard, or wants more or less coaching, call `show_board` again with all moves so far, `play` and the new values. The game goes on at the new board:
-
-```json
-{"moves": ["e4", "e5", "Nf3", "Nc6"], "play": "white", "elo": 1000, "coach": {"every_moves": 5}}
-```
 
 **After the game**, offer a review: `review_game` with its moves, then the turning points as below.
 
