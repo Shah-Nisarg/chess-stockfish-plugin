@@ -8,9 +8,12 @@ Paste a screenshot, a FEN or a game, and ask:
 - "Why can't Black just take the bishop?"
 - "What about 17...g6?"
 - "Review my game and show me where it went wrong." (paste the PGN or the moves)
+- "Show me the Italian Game on a board."
+- "Let me play White against Stockfish. I'm a beginner, so coach me when I make a big mistake."
 
 Claude analyses the position, checks every "why not this move?" with the engine, explains the reason
-in plain words, and can publish a page where you can step through the lines on a board.
+in plain words, and can publish a page where you can step through the lines on a board. In apps that support it, a board
+also opens in the chat, where you can try moves and play Stockfish at your level.
 
 ## Adding it to Claude
 In Claude Code, add this repository as a plugin marketplace and turn on the plugin named chess-stockfish.
@@ -19,11 +22,13 @@ In claude.ai and the Claude apps, add the server as a custom connector named "Ch
 address is on the homepage linked from this plugin's listing. No sign-in is needed.
 
 ## What's inside
-- The remote connector, with six tools:
+- The remote connector, with seven tools:
   - analyse_position and check_move (read-only): engine lines, verdicts, win/draw/loss chances.
   - review_game: a quick review of a whole game, with turning points and accuracy. If you say yes, it also publishes a
     public page where you can step through the game on a board, deleted after 30 days.
   - show_line and publish_review_page: publish a public step-through board page.
+  - show_board (read-only): an interactive board in the chat. It publishes nothing. In a game, Claude can set Stockfish's
+    strength and, if you want coaching, the board writes a message in your chat after a big mistake; you can switch it off.
   - send_feedback: passes on feedback you ask Claude to send to the developer.
 - The explain-chess-position skill: how to read a board from a screenshot, what each tool does, and
   how to explain without inventing tactics.

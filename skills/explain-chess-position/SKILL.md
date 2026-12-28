@@ -1,6 +1,6 @@
 ---
 name: explain-chess-position
-description: Grandmaster-level chess analysis with the Stockfish tools. Use when the user shares a chess position, screenshot, FEN, PGN or game, or asks about a move, an evaluation, a blunder, a plan or what to play.
+description: Grandmaster-level chess analysis with the Stockfish tools. Use when the user shares a chess position, screenshot, FEN, PGN or game, asks about a move, an evaluation, a blunder, a plan or what to play, or wants a board to look at, practise on or play Stockfish on.
 ---
 
 # Chess like a grandmaster with an engine on the desk
@@ -77,7 +77,7 @@ Done when every sentence is traced to a tool result or labelled as opinion.
 
 ## 7. Show it on a board
 
-Long notation is hard to follow. When the key lines run more than a few moves, or the user wants to see them, `show_line` makes a public step-through page. A page is a short lesson, so it carries the reasoning as well as the moves:
+Long notation is hard to follow. To put a position or a game on a board in this chat, use `show_board` (next section): it makes no public page. When the key lines run more than a few moves, or the user wants to see them, `show_line` makes a public step-through page. A page is a short lesson, so it carries the reasoning as well as the moves:
 
 - **Title:** the idea, not the opening ("Why Qh3 wins", "The f7 square cannot hold").
 - **Summary:** 2-4 sentences with the verdict and the idea.
@@ -87,6 +87,72 @@ Long notation is hard to follow. When the key lines run more than a few moves, o
 - **Orientation:** `flip: true` when the user plays Black.
 
 Every move and claim on the page comes from lines the tools returned, and personal information stays out. Done when the user has the link and each line has its reason in the notes.
+
+## The board in the chat
+
+`show_board` opens an interactive board in the conversation. The user can step through moves, drag pieces to try their own, switch on Stockfish and play a game against it. Nothing is published, and the tool does not analyse: scores and verdicts still come from `analyse_position` and `check_move`. Apps that show boards also open the pages of `show_line` and `publish_review_page` on one, so don't call `show_board` after those. If the user sees no board, their app doesn't show them: carry on in text.
+
+The board may tell you the position the user reached. Use the latest one when they ask "and now?" or "why is this bad?", and check it with a tool before you answer.
+
+Ways to use it:
+
+**Show what you are talking about.** The position after the moves, with an arrow or two for the idea:
+
+```json
+{"moves": ["e4", "e5", "Nf3", "Nc6", "Bc4"], "title": "Italian Game", "arrows": [["c4", "f7", "good"]]}
+```
+
+**Walk through a game you reviewed.** The `review_id` brings its scores, marks and turning points (`REVIEW_ID` stands for the one `review_game` returned):
+
+```json
+{"review_id": "REVIEW_ID"}
+```
+
+**Reopen a page.** The user pastes a link made by these tools, and its lines and notes open here:
+
+```json
+{"page": "https://chess.tinyapps.link/a/309724f193b953"}
+```
+
+**Set a puzzle.** Find the answer with `analyse_position` first. Open the position without arrows or a title that gives it away, and ask for the best move. When they answer, run `check_move` on their move, then explain:
+
+```json
+{"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "title": "White to move"}
+```
+
+**Play a game at the user's level.** `play` is the user's side; Stockfish answers by itself. Choose `elo` from what they said about their play: 400 just knows the moves, 800 beginner, 1500 club player, 2200 expert, 3200 full strength. The levels are approximate:
+
+```json
+{"play": "white", "elo": 800}
+```
+
+**Practise an opening or an ending.** Start the game from the position to train, such as the first moves of an opening or a won ending to convert:
+
+```json
+{"fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1", "play": "white", "elo": 2200, "title": "King and pawn: win it"}
+```
+
+**Coach during the game.** Only when the user wants coaching while they play. The board then writes to the chat when a rule applies and at the end of the game:
+
+```json
+{"play": "white", "elo": 600, "coach": {"score_drop": 2}}
+```
+
+| Rule | The board writes | Fits |
+|---|---|---|
+| `score_drop: 2` | after a move that loses 2 pawns or more | a beginner, who needs only the big mistakes |
+| `score_drop: 1, score_below: 0` | after smaller mistakes, or when the user falls behind | a club player |
+| `every_moves: 7` | after every 7 moves of the user | talking about plans rather than mistakes |
+
+Each message is a turn in the user's chat, so keep the rules few. Answer it in a sentence or two: what they missed and the habit that finds it. The message carries the engine's reply and better move, so no search is needed. Don't open a new board; the game goes on. Some apps ask the user before they send the board's message. If none arrives, coach from the position the board reported when the user asks. The user can switch the coach off on the board.
+
+**Adjust in the middle of a game.** When the user finds it too easy or too hard, or wants more or less coaching, call `show_board` again with all moves so far, `play` and the new values. The game goes on at the new board:
+
+```json
+{"moves": ["e4", "e5", "Nf3", "Nc6"], "play": "white", "elo": 1000, "coach": {"every_moves": 5}}
+```
+
+**After the game**, offer a review: `review_game` with its moves, then the turning points as below.
 
 ## Whole games
 
