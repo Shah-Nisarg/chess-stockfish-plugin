@@ -29,7 +29,7 @@ address is on the homepage linked from this plugin's listing. No sign-in is need
   - show_line and publish_review_page: publish a public step-through board page.
   - show_board (read-only): an interactive board in the chat. It publishes nothing. In a game, Claude can set Stockfish's
     strength and, if you want coaching, the board writes a message in your chat after a big mistake; you can switch it off.
-  - send_feedback: passes on feedback you ask Claude to send to the developer.
+  - send_feedback: passes on a short note about these tools to the developer, from you or from Claude.
 - The explain-chess-position skill: how to read a board from a screenshot, what each tool does, and
   how to explain without inventing tactics.
 

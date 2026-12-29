@@ -20,13 +20,18 @@ Done when a tool has accepted the position and it matches what the user showed.
 
 ## 2. Find the candidate moves
 
-Run `analyse_position` as it comes: fast, two lines. Ask for three lines when the position is rich in choices; each further line costs two plies of depth. The engine lines are your first candidates. Add the **human candidates**, the moves a club player actually considers:
+Let the question choose the tool:
 
-- the move the user played or asked about;
-- the natural move: the obvious capture, check or developing move;
-- the opponent's most tempting reply to your recommendation.
+- **"Why not this move?"** Call `check_move` at once, with that one move in `candidates`. The answer has the verdict, the refutation and the best move, so `analyse_position` is not needed first.
+- **"Which of these moves?"** Put all the named moves in one `check_move` call, up to five. The engine searches the position once and reuses that work for every move, so one call is faster than several.
+- **"What should I play?"** Run `analyse_position` as it comes: fast, two lines. Ask for three lines when the position is rich in choices.
+- **"What should I play, and does this move work?"** Run `analyse_position` with the move in its `candidates`. One call answers both.
 
-A candidate that is already among the engine lines has its score there. Put each one the lines leave out through `check_move`; these "why not?" answers are where a player learns most. The checks do not depend on each other, so run them two or three at a time.
+All moves in `candidates` start from the same board, after any `moves`. To check the opponent's answer to a move, add that move to `moves` and make another call.
+
+Check only the moves the user asked about. Each further move makes the call slower and the search shallower, and the engine's best move is always in the answer. A move among the engine lines has its score there. When your explanation needs a move that no answer covers, such as the natural capture a club player would try, check it then.
+
+Check a move again on its own only when its verdict is unfinished, or so close that the answer depends on it: a single move gets the deepest search. When the answer names moves it had no time for, one more call with those moves is enough.
 
 Done when every move you will name in the answer has a verdict or score from a tool.
 
@@ -136,17 +141,26 @@ Done when the user has the story of the game, each chosen moment is backed by a 
 
 `analyse_position` and `check_move` promise a depth, and the answer names it:
 
-| | one line, and `check_move` | two lines | three lines |
+| `analyse_position` | one line | two lines | three lines |
 |---|---|---|---|
-| **fast**, the default, about 3 seconds a search | 24 | 22 | 20 |
-| **deep**, about 7 seconds a search | 28 | 26 | 24 |
+| **fast**, the default | 24 | 22 | 20 |
+| **deep** | 28 | 24 | 24 |
+
+| `check_move` | one move | two moves | three to five moves |
+|---|---|---|---|
+| **fast**, the default | 24 | 23 | 22 |
+| **deep** | 28 | 24 | 24 |
+
+Moves in the `candidates` of `analyse_position` get depth 22 with fast and 24 with deep. With one fast line they go as deep as in `check_move`.
 
 What the output says about the search:
 
-- **"Deep goes to 26"**: how far a deep search of the same question would look.
+- **"Deep goes to 24"**: how far a deep search of the same question would look.
 - **"reached depth 22 of 24 within 22 s"**: the time limit ended the search (no new depth starts after 20 seconds). The result is sound, but it looked less far than promised, so say so when the position is sharp.
+- **"reached depth 20 of 22 before the time ran out"**: the same for one of several moves. Its verdict is less certain.
+- **"Not checked, because the time ran out"**: these moves have no verdict yet. Don't judge them without one.
 - **"kept from an earlier search"** or **"Lichess's open database"**: a saved answer to the same position, at least as deep as a new search.
 
 ## Feedback
 
-When the user asks to send feedback or a feature request about these tools, `send_feedback` passes it on, without personal information.
+`send_feedback` passes a short note to the developer of these tools: a problem with a result, or something they should be able to do. Keep it about the tools, in a sentence or two, without personal information or other parts of the conversation.
