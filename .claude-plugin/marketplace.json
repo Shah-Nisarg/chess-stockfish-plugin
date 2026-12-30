@@ -10,7 +10,7 @@
     {
       "name": "chess-stockfish",
       "source": "./",
-      "description": "Chess analysis with Stockfish 19, explained like a coach: the idea behind the engine's moves, why a tempting move fails, step-through board pages, and a board in the chat to play Stockfish on."
+      "description": "Chess analysis with Stockfish 19, explained like a coach: the idea behind the engine's moves, why a tempting move fails, puzzle practice, step-through board pages, and a board in the chat to play Stockfish on."
     }
   ]
 }
