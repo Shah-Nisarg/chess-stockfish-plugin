@@ -1,8 +1,9 @@
 {
   "name": "chess-stockfish",
   "displayName": "Chess Explainer",
-  "version": "0.9.0",
-  "description": "Chess analysis with Stockfish 19, explained like a coach: the idea behind the engine's moves, why a tempting move fails, game reviews with turning points, puzzle practice, step-through board pages, and a board in the chat to play Stockfish on. Paste a screenshot, FEN or game.",
+  "version": "0.9.1",
+  "description": "Analyze positions and review games with Stockfish 19. See why moves work, explore lines on an interactive board, and practice tactics.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Shah-Nisarg",
     "url": "https://chess.tinyapps.link"
